@@ -1,0 +1,31 @@
+class Ball {
+  float x, y;
+  float diameter;
+  color colour;
+  float dx, dy;
+  Ball() {
+    
+    diameter = random(20);
+    x = random(diameter, width-diameter);
+    y = random(diameter, height-diameter);
+    colour = color(203, 31, 255);
+    dx = random(-2,5);
+    dy = random(-2,2);
+  }
+  
+  void draw() {
+    noStroke();
+    fill(colour);
+    circle(x,y,diameter);
+  }
+  
+  void move() {
+    if (x <= diameter/2) dx = abs(dx);         
+    if (y <= diameter/2) dy = abs(dy);         
+    if (x >= width-diameter/2) dx = -abs(dx);  
+    if (y >= height-diameter/2) dy = -abs(dy);
+    x = x+dx;
+    y = y+dx;
+  }
+}
+    
