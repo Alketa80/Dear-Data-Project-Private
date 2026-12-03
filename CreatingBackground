@@ -1,20 +1,22 @@
-void setup()}
 Ball ball1;
-PImage fog; 
+PImage fog;
+String [] photoData;
 
 void setup() {
   size(1600, 900);
   ball1 = new Ball();
   fog = loadImage("smoke.png");
   textSize(50);
+  photoData = loadStrings("dataCollection.csv"); //loading data
+  printArray(photoData); //testing data array is printed - successful
+  
 }
 
 void draw() {
-// creating background
   background(1, 3, 23);
   image(fog,250,0);
 
-// creates the shapes (photos) that move around
+  
   ball1.draw();
   ball1.move();
 }
