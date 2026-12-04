@@ -1,21 +1,28 @@
 Ball ball1;
+Ball ball2;
+Ball ball3;
 PImage fog;
-String [] photoData;
+String [] lines;
 
 void setup() {
+  lines = loadStrings("dataCollection.csv"); //loading data
+  for (int i = 0; i <lines.length; i++) {
+    String[] data = split(lines[i],",");
+    println(data[4]);
+  }
   size(1600, 900, P3D);
   ball1 = new Ball();
   fog = loadImage("smoke.png");
   textSize(10);
-  photoData = loadStrings("dataCollection.csv"); //loading data
-  printArray(photoData); //testing data array is printed - successful
+  
+  
   
   
 }
 
 void draw() {
   background(1, 3, 23);
-  image(fog,250,0);
+  image(fog,300,0);
   // crediting author of png photo used
   text("https://www.freeiconspng.com/img/514 - Clipart Smoke Overlay Image - Author: Ahkâm",0 ,890); 
   
@@ -26,11 +33,14 @@ void draw() {
   
   //example of towers
   pushMatrix();
-  translate(300, 400, 20);
+  translate(320, 400, 20);
   box(80,80,-60);
   popMatrix();
   
-
+  push();
+  fill(255);
+  text("26.11.2026",300,400,50);
+  pop();
   
   ball1.draw();
   ball1.move();
