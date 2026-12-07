@@ -1,13 +1,13 @@
-class Ball {
+class Ball  {
   float x, y;
   float diameter;
   color colour;
   float dx, dy;
-  Ball() {
+  Ball(String day, String time, String name, String type, float distance, String technique, String device) {
     
-    diameter = random(20);
-    x = random(diameter, width-diameter);
-    y = random(diameter, height-diameter);
+    diameter = random(10,20);
+    x = 80;
+    y = 80;
     colour = color(203, 31, 255);
     dx = random(-2,5);
     dy = random(-2,2);
@@ -17,6 +17,7 @@ class Ball {
     noStroke();
     fill(colour);
     circle(x,y,diameter);
+    fill(185, 197, 235);
   }
   
   void move() {
@@ -25,7 +26,7 @@ class Ball {
     if (x >= width-diameter/2) dx = -abs(dx);  
     if (y >= height-diameter/2) dy = -abs(dy);
     x = x+dx;
-    y = y+dx;
+    y = y+dy;
   }
 }
     
