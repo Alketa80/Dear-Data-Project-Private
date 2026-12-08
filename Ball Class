@@ -1,59 +1,79 @@
 class Ball  {
-  float x, y;
+  float x, y, i;
   float diameter;
   color colour;
   float dx, dy;
   Ball(int day, String time, String name, String type, float distance, String technique, String device) {
   
-    if (day == 06102026) { // 1,1
-      x = 80;
-      y = 80;
+    if (day == 6102026) { // 1,1 //row1
+      x = 50;
+      y = 50;
     }
     
-    if (day == 9102026) {
-      x = 290;
-      y = 80;
+    if (day == 9102026) { // 2,1
+      x = 310;
+      y = 50;
     }
       
     if (day == 12102026) { // 3,1
-      x = 500;
-      y = 80;
+      x = 570;
+      y = 50;
     }
     if (day == 13102026) { // 4,1
-      x = 710;
-      y = 80;
+      x = 830;
+      y = 50;
     }
     if (day == 18102026) { // 5,1
-      x = 920;
-      y = 80;
+      x = 1090;
+      y = 50;
     }
     if (day == 19102026) { // 6,1
-      x = 1130;
-      y = 80;
+      x = 1350;
+      y = 50;
     }
-    if (day == 20102026) { // 7,1
-      x = 1340;
-      y = 80;
+    if (day == 20102026) { // 1,2 //row2
+      x = 50;
+      y = 340;
     }
-    if (day == 26102026) { // 1,2
-      x = 80;
-      y = 350;
+    if (day == 25102026) { // 2,2
+      x = 310;
+      y = 340;
     }
-    if (day == 28102026) { // 2,2
-      x = 290;
-      y = 350;
+    if (day == 26102026) { // 3,2
+      x = 570;
+      y = 340;
     }
-    if (day == 30102026) { // 3,2
-      x = 500;
-      y = 350;
+    if (day == 28102026) { // 4,2
+      x = 830;
+      y = 340;
     }
-    if (day == 02112026) { //4,2
-      x = 710;
-      y = 350;
+    if (day == 30102026) { //5,2
+      x = 1090;
+      y = 340;
     }
-    if (day == 05112026) { //5,2
-      x = 920;
-      y = 350;
+    if (day == 2112026) { //6,2
+      x = 1350;
+      y = 340;
+    }
+    if (day == 5112026) { //1,3 //row3
+      x = 50;
+      y = 630;
+    }
+    if (day == 9112026) { //2,3 //row3
+      x = 310;
+      y = 630;
+    }
+    if (day == 16112026) { //3,3 //row3
+      x = 570;
+      y = 630;
+    }
+    if (day == 27112026) { //1,3 //row3
+      x = 830;
+      y = 630;
+    }
+    if (day == 30112026) { //1,3 //row3
+      x = 1090;
+      y = 630;
     }
     diameter = random(10,20);
     
@@ -70,8 +90,45 @@ class Ball  {
   }
   
   void move() {
+    // mr 1,1
+    if (x >= 200-diameter/2) dx = -abs(dx);  
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 40) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //mr  2,1
+    if (x >= 460-diameter/2) dx = -abs(dx);
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 300) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //mr 3,1
+    if (x >= 720-diameter/2) dx = -abs(dx);
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 560) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //mr 4,1
+    if (x >= 980-diameter/2) dx = -abs(dx);
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 820) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //mr 5,1
+    if (x >= 1240-diameter/2) dx = -abs(dx);
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 1080) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //mr 6,1
+    if (x >= 1500-diameter/2) dx = -abs(dx);
+    if (y >= 240-diameter/2) dy = -abs(dy);
+    if (x <= 1340) dx = abs(dx);         
+    if (y <= 40) dy = abs(dy);
+    
+    //screen
     if (x <= diameter/2) dx = abs(dx);         
-    if (y <= diameter/2) dy = abs(dy);         
+    if (y <= diameter/2) dy = abs(dy);
     if (x >= width-diameter/2) dx = -abs(dx);  
     if (y >= height-diameter/2) dy = -abs(dy);
     x = x+dx;

@@ -12,7 +12,7 @@ class Rectangle {
      
       fill(255);
       //row 1
-      rect(20,20,rw,rh); //r1
+      rect(20,20,rw,rh); //white rectangle 1
       rect(280, 20, rw, rh); //r2
       rect(540, 20, rw, rh); //r3
       rect(800, 20, rw, rh); // r4
@@ -21,18 +21,47 @@ class Rectangle {
       
       //row 2
       
+      rect(20, 310, rw, rh );
+      rect(280, 310, rw, rh);
+      rect(540, 310, rw, rh);
+      rect(800, 310, rw, rh);
+      rect(1060, 310, rw, rh);
+      rect(1320, 310, rw, rh);
+      
+      //row3
+      rect(20, 600, rw, rh);
+      rect(280, 600, rw, rh);
+      rect(540, 600, rw, rh);
+      rect(800, 600, rw, rh);
+      rect(1060, 600, rw, rh);
+     
+      
       fill(1,3,23);
       strokeWeight(0.6);
       stroke(0);
+      
       //row1
-      rect(40, 40, mw, mh);//mr1
+      rect(40, 40, mw, mh);//mini dark rectangle1
       rect(300, 40, mw, mh);//mr2
       rect(560, 40, mw, mh);//mr3
       rect(820, 40, mw, mh);//mr4
       rect(1080, 40, mw, mh);//mr5
-      rect(1340, 40, mw, mh);
+      rect(1340, 40, mw, mh);//mr6
       
       //row2
+      rect(40, 330, mw, mh);
+      rect(300, 330, mw, mh);
+      rect(560, 330, mw, mh);
+      rect(820, 330, mw, mh);
+      rect(1080, 330, mw, mh);
+      rect(1340, 330, mw, mh);
+      
+      //row3
+      rect(40, 620, mw, mh);
+      rect(300, 620, mw, mh);
+      rect(560, 620, mw, mh);
+      rect(820, 620, mw, mh);
+      rect(1080, 620, mw, mh);
       
       fill(0);
       text("26.11.2026", 40, 260);

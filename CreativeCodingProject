@@ -4,7 +4,7 @@ Ball[] balls;
 Table table;
 
 void setup() {
-  size(1540, 900);
+  size(1540, 900, P2D);
   loadData(); //loadData used from Daniel Shiffman's Loading Tabular Data on processing.org - https://processing.org/examples/loadsavetable.html
   r1 = new Rectangle();
   fog = loadImage("smoke.png");
@@ -20,7 +20,7 @@ void draw() {
   //displaying balls
   for (Ball b : balls) {
     b.draw();
-    //b.move();
+    b.move();
   }
 
 }
