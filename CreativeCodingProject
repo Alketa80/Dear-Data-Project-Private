@@ -1,46 +1,28 @@
-Ball ball1;
-Ball ball2;
-Ball ball3;
 Rectangle r1;
 PImage fog;
 Ball[] balls;
 Table table;
 
 void setup() {
-  size(1600, 900, P3D);
+  size(1540, 900);
   loadData(); //loadData used from Daniel Shiffman's Loading Tabular Data on processing.org - https://processing.org/examples/loadsavetable.html
   r1 = new Rectangle();
   fog = loadImage("smoke.png");
   textSize(10);
-  
-  
-  
-  
 }
 
 void draw() {
   background(1, 3, 23);
-  image(fog,300,0);
+  image(fog,240,0);
   // crediting author of png photo used
   text("https://www.freeiconspng.com/img/514 - Clipart Smoke Overlay Image - Author: Ahkâm",0 ,890); 
-  //Creating 3D light
-  lights();
-  directionalLight(1,3,23, -1,0,0);
-  directionalLight(100,100,125, 1,0,0);
-  
-  //example of towers
-  //pushMatrix();
-  //translate(320, 400, 20);
-  //box(80,80,-60);
-  //popMatrix();
-  
-  //push();
-  //fill(255);
-  //text("26.11.2026",300,400,50);
-  //pop();
   r1.draw();
-  //ball1.draw();
-  //ball1.move();
+  //displaying balls
+  for (Ball b : balls) {
+    b.draw();
+    //b.move();
+  }
+
 }
 
 void loadData() {
@@ -50,7 +32,7 @@ void loadData() {
   
   int rowCount = 0;
   for (TableRow row : table.rows()) {
-    String day = row.getString("Day");
+    int day = row.getInt("Day");
     String time = row.getString("Time");
     String name = row.getString("Name");
     String type = row.getString("Type");

@@ -1,0 +1,41 @@
+class Rectangle {
+  float rw, rh, mw, mh;
+  
+  Rectangle() {
+    rw  = 200;
+    rh = 260;
+    mw = 160;
+    mh = 200;
+    
+  }
+    void draw() {
+     
+      fill(255);
+      //row 1
+      rect(20,20,rw,rh); //r1
+      rect(280, 20, rw, rh); //r2
+      rect(540, 20, rw, rh); //r3
+      rect(800, 20, rw, rh); // r4
+      rect(1060, 20, rw, rh); // r5
+      rect(1320, 20 , rw, rh); //r6
+      
+      //row 2
+      
+      fill(1,3,23);
+      strokeWeight(0.6);
+      stroke(0);
+      //row1
+      rect(40, 40, mw, mh);//mr1
+      rect(300, 40, mw, mh);//mr2
+      rect(560, 40, mw, mh);//mr3
+      rect(820, 40, mw, mh);//mr4
+      rect(1080, 40, mw, mh);//mr5
+      rect(1340, 40, mw, mh);
+      
+      //row2
+      
+      fill(0);
+      text("26.11.2026", 40, 260);
+    }
+  
+}

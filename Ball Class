@@ -3,11 +3,60 @@ class Ball  {
   float diameter;
   color colour;
   float dx, dy;
-  Ball(String day, String time, String name, String type, float distance, String technique, String device) {
+  Ball(int day, String time, String name, String type, float distance, String technique, String device) {
+  
+    if (day == 06102026) { // 1,1
+      x = 80;
+      y = 80;
+    }
     
+    if (day == 9102026) {
+      x = 290;
+      y = 80;
+    }
+      
+    if (day == 12102026) { // 3,1
+      x = 500;
+      y = 80;
+    }
+    if (day == 13102026) { // 4,1
+      x = 710;
+      y = 80;
+    }
+    if (day == 18102026) { // 5,1
+      x = 920;
+      y = 80;
+    }
+    if (day == 19102026) { // 6,1
+      x = 1130;
+      y = 80;
+    }
+    if (day == 20102026) { // 7,1
+      x = 1340;
+      y = 80;
+    }
+    if (day == 26102026) { // 1,2
+      x = 80;
+      y = 350;
+    }
+    if (day == 28102026) { // 2,2
+      x = 290;
+      y = 350;
+    }
+    if (day == 30102026) { // 3,2
+      x = 500;
+      y = 350;
+    }
+    if (day == 02112026) { //4,2
+      x = 710;
+      y = 350;
+    }
+    if (day == 05112026) { //5,2
+      x = 920;
+      y = 350;
+    }
     diameter = random(10,20);
-    x = 80;
-    y = 80;
+    
     colour = color(203, 31, 255);
     dx = random(-2,5);
     dy = random(-2,2);
@@ -15,7 +64,7 @@ class Ball  {
   
   void draw() {
     noStroke();
-    fill(colour);
+    fill(colour); 
     circle(x,y,diameter);
     fill(185, 197, 235);
   }
