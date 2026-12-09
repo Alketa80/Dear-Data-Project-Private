@@ -1,30 +1,40 @@
 Rectangle r1;
-PImage fog;
+PImage bg, pin;
 Ball[] balls;
 Rectangle[] rectangles;
 Table table;
+boolean move = true;
 
 void setup() {
   size(1540, 900, P2D);
   loadData(); //loadData used from Daniel Shiffman's Loading Tabular Data on processing.org - https://processing.org/examples/loadsavetable.html
   r1 = new Rectangle();
-  fog = loadImage("smoke.png");
-  textSize(10);
+  bg = loadImage("background.png");
+  pin = loadImage("pin.png");
+  textSize(15);
+  keyPressed();  
 }
 
 void draw() {
-  background(1, 3, 23);
-  image(fog,240,0);
+  background(255);
+  image(bg,0,0);
   // crediting author of png photo used
-  text("https://www.freeiconspng.com/img/514 - Clipart Smoke Overlay Image - Author: Ahkâm",0 ,890); 
+  push();
+  fill(255);
+  text("https://unsplash.com/photos/a-close-up-view-of-a-brown-surface-KsAo8ouBn8A - Empty Corkboard - Josephine Barham",0 ,890);
+  text("https://www.freeiconspng.com/img/17898 - Pin - Ahkâm", 800, 890);
+  push();
+  textSize(10);
+  text("",0,0);
+  pop();
+  pop();
   
   r1.draw();
-  
+  image(pin,1390,610);
   //displaying balls
   for (Ball b : balls) {
     b.draw();
     b.move();
-    
   }
 
 }
@@ -48,4 +58,8 @@ void loadData() {
     rowCount++;
   }
 }
-  
+void keyPressed() {
+  if( key == 'p' || key == 'P') {
+    move = !move;
+  }
+}

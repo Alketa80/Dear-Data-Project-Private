@@ -10,6 +10,7 @@ class Ball  {
   float distance;
   String technique;
   String device;
+  
 
   
   Ball(int day, String time, String name, String type, float distance, String technique, String device) {
@@ -21,7 +22,7 @@ class Ball  {
     this.device = device;
     
   // Location of Balls based on Day
-    if (day == 6102026) { // 1,1 //row1
+    if (day == 6102026) { // 1,1 //row1 || borders = true
       x = 50;
       y = 50;
     }
@@ -105,8 +106,17 @@ class Ball  {
       y = 630;
     }
     
-    //
-    diameter = random(10,20);
+    // Diameter of Balls based on type of photo
+    if (type.equals("Nature")) {
+      diameter = 30;
+    }
+    if (type.equals("City")) {
+      diameter = 20;
+    }
+    if (type.equals("Other")) {
+      diameter = 10;
+    }
+    
     // Colour of Balls based on Technique Used
     //none
     if (technique.equals("None")) {
@@ -118,7 +128,7 @@ class Ball  {
     }
     // r of thirds
     if (technique.equals("Rule of Thirds")) {
-      colour = color(31, 255, 225);
+      colour = color(22, 199, 175);
     }
     // rep lines
     if (technique.equals("Repeating Lines")) {
@@ -144,15 +154,80 @@ class Ball  {
     if (technique.equals("Symmetry")) {
       colour = color(255, 31, 255);
     }
-    
-    dx = random(-2,5);
-    dy = random(-2,2);
+    // speed of balls being determined by their distance
+    if (distance <= 2) {
+      dx = random(-1,1);
+      dy = random(-1,1);
+    }
+    if (distance <=5 && distance >= 2) {
+      dx = random(1,2);
+      if (random(1) < 0.5) {
+        dx *= -1;
+      }
+      dy = random(1,2);
+      if (random(1) < 0.5) {
+        dy *= -1;
+      }
+    }
+    if (distance <= 9 && distance >= 5) {
+      dx = random(3,4);
+      if (random(1) < 0.5) {
+        dx *= -1;
+      }
+      dy = random(3,4);
+      if (random(1) < 0.5) {
+        dy *= -1;
+      }
+    }
+    if (distance <= 13 && distance >= 9) {
+      dx = random(4,5);
+      if (random(1) < 0.5) {
+        dx *= -1;
+      }
+      dy = random(4,5);
+      if (random(1) < 0.5) {
+        dy *= -1;
+      }
+    }
+    if (distance <= 16 && distance >= 13) {
+      dx = random(5,6);
+      if (random(1) < 0.5) {
+        dx *= -1;
+      }
+      dy = random(5,6);
+      if (random(1) < 0.5) {
+        dy *= -1;
+      }
+    }
   }
   
   void draw() {
-    noStroke();
+    //Outline if Camera was used, no outline if iPhone
+    if (device.equals("iPhone")) {
+      noStroke();
+    }
+    if (device.equals("Camera")) {
+      strokeWeight(1);
+      stroke(255);
+    }
+    if (mouseX > x-diameter && mouseX < x+diameter && mouseY > y-diameter && mouseY < y+diameter) {
+      push();
+      fill(191, 194, 224);
+      rect(x+diameter/2,y, 200, 20);
+      fill(68, 70, 87);
+      text(time+" "+name, x+ diameter/1.8, y+13);
+      pop();
+    }
     fill(colour); 
     circle(x,y,diameter);
+    if(move) {
+      x = x + dx;
+      y = y + dy;
+      println(move);
+     }
+     if(!move) {
+       println(move);
+     }
   }
   
   void move() {
@@ -291,8 +366,6 @@ class Ball  {
       if(x <= 1080+diameter/2) dx = abs(dx);
       if(y <= 620+diameter/2) dy = abs(dy);
     }
-
-
     
     //screen
     else {
@@ -301,9 +374,8 @@ class Ball  {
       if (x >= width-diameter/2) dx = -abs(dx);  
       if (y >= height-diameter/2) dy = -abs(dy);
      }
-    x = x+dx;
-    y = y+dy;
-  }
+    
+  } 
 }
 
     
