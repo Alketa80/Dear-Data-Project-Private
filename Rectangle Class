@@ -1,5 +1,5 @@
 class Rectangle {
-  float rw, rh, mw, mh;
+  float rw, rh, mw, mh, x, y, dx, dy;
   
   Rectangle() {
     rw  = 200;

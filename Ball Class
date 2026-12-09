@@ -1,10 +1,26 @@
 class Ball  {
-  float x, y, i;
+  float x, y;
   float diameter;
   color colour;
   float dx, dy;
-  Ball(int day, String time, String name, String type, float distance, String technique, String device) {
+  int day;
+  String time;
+  String name;
+  String type;
+  float distance;
+  String technique;
+  String device;
+
   
+  Ball(int day, String time, String name, String type, float distance, String technique, String device) {
+    this.day = day;
+    this.time = time;
+    this.name = name;
+    this.type = type;
+    this.distance = distance;
+    this.device = device;
+    
+  // Location of Balls based on Day
     if (day == 6102026) { // 1,1 //row1
       x = 50;
       y = 50;
@@ -19,65 +35,116 @@ class Ball  {
       x = 570;
       y = 50;
     }
+    
     if (day == 13102026) { // 4,1
       x = 830;
       y = 50;
     }
+    
     if (day == 18102026) { // 5,1
       x = 1090;
       y = 50;
     }
+    
     if (day == 19102026) { // 6,1
       x = 1350;
       y = 50;
     }
+    
     if (day == 20102026) { // 1,2 //row2
       x = 50;
       y = 340;
     }
+    
     if (day == 25102026) { // 2,2
       x = 310;
       y = 340;
     }
+    
     if (day == 26102026) { // 3,2
       x = 570;
       y = 340;
     }
+    
     if (day == 28102026) { // 4,2
       x = 830;
       y = 340;
     }
+    
     if (day == 30102026) { //5,2
       x = 1090;
       y = 340;
     }
+    
     if (day == 2112026) { //6,2
       x = 1350;
       y = 340;
     }
+    
     if (day == 5112026) { //1,3 //row3
       x = 50;
       y = 630;
     }
+    
     if (day == 9112026) { //2,3 //row3
       x = 310;
       y = 630;
     }
+    
     if (day == 16112026) { //3,3 //row3
       x = 570;
       y = 630;
     }
-    if (day == 27112026) { //1,3 //row3
+    if (day == 27112026) { //4,3 //row3
       x = 830;
       y = 630;
     }
-    if (day == 30112026) { //1,3 //row3
+    
+    if (day == 30112026) { //5,3 //row3
       x = 1090;
       y = 630;
     }
-    diameter = random(10,20);
     
-    colour = color(203, 31, 255);
+    //
+    diameter = random(10,20);
+    // Colour of Balls based on Technique Used
+    //none
+    if (technique.equals("None")) {
+      colour = color(203,31,255);
+    }
+    // l lines
+    if (technique.equals("Leading Lines")) {
+      colour = color(31, 255, 38);
+    }
+    // r of thirds
+    if (technique.equals("Rule of Thirds")) {
+      colour = color(31, 255, 225);
+    }
+    // rep lines
+    if (technique.equals("Repeating Lines")) {
+      colour = color(255, 31, 139);
+    }
+    // blur
+    if (technique.equals("Blur")) {
+      colour = color(31, 136, 255);
+    }
+    // cen focus
+    if (technique.equals("Centre Focus")) {
+      colour = color(255, 31, 31);
+    }
+    // asymmetry
+    if (technique.equals("Asymmetry ")) {
+      colour = color(255, 128, 31);
+    }
+    // contrast
+    if (technique.equals("Contrast")) {
+      colour = color(255, 251, 31);
+    }
+    // symmetry
+    if (technique.equals("Symmetry")) {
+      colour = color(255, 31, 255);
+    }
+    
     dx = random(-2,5);
     dy = random(-2,2);
   }
@@ -86,53 +153,158 @@ class Ball  {
     noStroke();
     fill(colour); 
     circle(x,y,diameter);
-    fill(185, 197, 235);
   }
   
   void move() {
     // mr 1,1
-    if (x >= 200-diameter/2) dx = -abs(dx);  
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 40) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 6102026) {
+      if (x >= 200-diameter/2) dx = -abs(dx);  
+      if (y >= 240-diameter/2) dy = -abs(dy);
+      if (x <= 40+diameter/2) dx = abs(dx);         
+      if (y <= 40+diameter/2) dy = abs(dy);
+    }
     
     //mr  2,1
-    if (x >= 460-diameter/2) dx = -abs(dx);
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 300) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 9102026) {
+      if (x >= 460-diameter/2) dx = -abs(dx);
+      if (y >= 240-diameter/2) dy = -abs(dy);
+      if (x <= 300+diameter/2) dx = abs(dx);         
+      if (y <= 40+diameter/2) dy = abs(dy);
+    }
     
     //mr 3,1
-    if (x >= 720-diameter/2) dx = -abs(dx);
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 560) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 12102026) {
+      if (x >= 720-diameter/2) dx = -abs(dx);
+      if (y >= 240-diameter/2) dy = -abs(dy);
+      if (x <= 560+diameter/2) dx = abs(dx);         
+      if (y <= 40+diameter/2) dy = abs(dy);
+    }
     
     //mr 4,1
-    if (x >= 980-diameter/2) dx = -abs(dx);
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 820) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 13102026) {
+      if (x >= 980-diameter/2) dx = -abs(dx);
+      if (y >= 240-diameter/2) dy = -abs(dy);
+      if (x <= 820+diameter/2) dx = abs(dx);         
+      if (y <= 40+diameter/2) dy = abs(dy);
+    }
     
     //mr 5,1
-    if (x >= 1240-diameter/2) dx = -abs(dx);
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 1080) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 18102026) {
+      if (x >= 1240-diameter/2) dx = -abs(dx);
+      if (y >= 240-diameter/2) dy = -abs(dy);
+      if (x <= 1080+diameter/2) dx = abs(dx);         
+      if (y <= 40+diameter/2) dy = abs(dy);
+    }
     
     //mr 6,1
-    if (x >= 1500-diameter/2) dx = -abs(dx);
-    if (y >= 240-diameter/2) dy = -abs(dy);
-    if (x <= 1340) dx = abs(dx);         
-    if (y <= 40) dy = abs(dy);
+    if (day == 19102026) {
+      if(x >= 1500-diameter/2) dx = -abs(dx);
+      if(y >= 240-diameter/2) dy = -abs(dy);
+      if(x <= 1340+diameter/2) dx = abs(dx);
+      if(y <= 40+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 1,2
+    if (day == 20102026) {
+      if(x >= 200-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 40+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 2,2
+    if (day == 25102026) {
+      if(x >= 460-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 300+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 3,2
+    if (day == 26102026) {
+      if(x >= 720-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 560+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 4,2
+    if (day == 28102026) {
+      if(x >= 980-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 820+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 5,2
+    if (day == 30102026) {
+      if(x >= 1240-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 1080+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 6,2
+    if (day == 2112026) {
+      if(x >= 1500-diameter/2) dx = -abs(dx);
+      if(y >= 530-diameter/2) dy = -abs(dy);
+      if(x <= 1340+diameter/2) dx = abs(dx);
+      if(y <= 330+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 1,3
+    if (day == 5112026) {
+      if(x >= 200-diameter/2) dx = -abs(dx);
+      if(y >= 820-diameter/2) dy = -abs(dy);
+      if(x <= 40+diameter/2) dx = abs(dx);
+      if(y <= 620+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 2,3
+    if (day == 9112026) {
+      if(x >= 460-diameter/2) dx = -abs(dx);
+      if(y >= 820-diameter/2) dy = -abs(dy);
+      if(x <= 300 +diameter/2) dx = abs(dx);
+      if(y <= 620+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 3,3
+    if (day == 16112026) {
+      if(x >= 720-diameter/2) dx = -abs(dx);
+      if(y >= 820-diameter/2) dy = -abs(dy);
+      if(x <= 560+diameter/2) dx = abs(dx);
+      if(y <= 620+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 4,3
+    if (day == 27112026) {
+      if(x >= 980-diameter/2) dx = -abs(dx);
+      if(y >= 820-diameter/2) dy = -abs(dy);
+      if(x <= 820+diameter/2) dx = abs(dx);
+      if(y <= 620+diameter/2) dy = abs(dy);
+    }
+    
+    // mr 5,3
+    if (day == 30112026) {
+      if(x >= 1240-diameter/2) dx = -abs(dx);
+      if(y >= 820-diameter/2) dy = -abs(dy);
+      if(x <= 1080+diameter/2) dx = abs(dx);
+      if(y <= 620+diameter/2) dy = abs(dy);
+    }
+
+
     
     //screen
-    if (x <= diameter/2) dx = abs(dx);         
-    if (y <= diameter/2) dy = abs(dy);
-    if (x >= width-diameter/2) dx = -abs(dx);  
-    if (y >= height-diameter/2) dy = -abs(dy);
+    else {
+      if (x <= diameter/2) dx = abs(dx);         
+      if (y <= diameter/2) dy = abs(dy);
+      if (x >= width-diameter/2) dx = -abs(dx);  
+      if (y >= height-diameter/2) dy = -abs(dy);
+     }
     x = x+dx;
     y = y+dy;
   }
 }
+
+    
     
